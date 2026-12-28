@@ -1,0 +1,418 @@
+/* ===== Football Matchmaker · עיצוב מודרני RTL ===== */
+:root {
+  --green: #10b981;
+  --green-d: #0f766e;
+  --green-dd: #065f46;
+  --blue: #257de0;
+  --blue-d: #1757ac;
+  --orange: #f47230;
+  --yellow: #f2a600;
+  --red: #ec4647;
+
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --surface-2: #f7f9fb;
+  --text: #15232e;
+  --text-2: #5b6b78;
+  --line: #e4eaf0;
+  --ring: rgba(15,118,110,.14);
+
+  --radius: 18px;
+  --radius-sm: 12px;
+  --shadow: 0 2px 8px rgba(20,35,46,.06), 0 8px 24px rgba(20,35,46,.07);
+  --shadow-lg: 0 10px 40px rgba(20,35,46,.16);
+  --font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(37,125,224,.10), transparent 60%),
+    radial-gradient(1000px 480px at 0% 0%, rgba(16,185,129,.12), transparent 55%),
+    var(--bg);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; font-size: 1rem; }
+
+/* ===== סרגל עליון ===== */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: linear-gradient(100deg, var(--green-dd), var(--green-d) 55%, #0ea5a0);
+  box-shadow: 0 2px 16px rgba(6,95,70,.25);
+}
+.topbar-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  height: 64px; display: flex; align-items: center; gap: 18px;
+}
+.brand { display: flex; align-items: center; gap: 10px; cursor: pointer; color: #fff; }
+.brand-logo { font-size: 30px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-text strong { font-size: 1.05rem; letter-spacing: .2px; }
+.brand-text small { font-size: .72rem; opacity: .85; }
+.mainnav { display: flex; gap: 4px; margin-right: auto; }
+.mainnav a {
+  color: rgba(255,255,255,.85); padding: 8px 15px; border-radius: 999px;
+  font-size: .92rem; font-weight: 600; transition: .18s; white-space: nowrap;
+}
+.mainnav a:hover { background: rgba(255,255,255,.14); color: #fff; }
+.mainnav a.active { background: #fff; color: var(--green-dd); }
+.nav-toggle { display: none; background: rgba(255,255,255,.15); border: 0; color: #fff;
+  font-size: 1.3rem; width: 42px; height: 42px; border-radius: 12px; margin-right: auto; }
+
+/* ===== פריסה כללית ===== */
+.app-main { max-width: 1200px; margin: 0 auto; padding: 26px 20px 80px; }
+.view { animation: fadeUp .35s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-head { display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+.page-head h1 { font-size: 1.7rem; letter-spacing: -.3px; }
+.page-head p { color: var(--text-2); font-size: .95rem; }
+
+/* ===== כפתורים ===== */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+  border: 0; border-radius: 999px; padding: 11px 20px; font-size: .95rem;
+  font-weight: 700; transition: .18s; background: var(--surface-2); color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px var(--line), 0 6px 16px rgba(20,35,46,.1); }
+.btn:active { transform: none; }
+.btn-primary { background: linear-gradient(100deg, var(--green), var(--green-d)); color: #fff; box-shadow: 0 6px 16px rgba(16,185,129,.35); }
+.btn-primary:hover { box-shadow: 0 10px 22px rgba(16,185,129,.45); }
+.btn-blue { background: linear-gradient(100deg, var(--blue), var(--blue-d)); color: #fff; box-shadow: 0 6px 16px rgba(37,125,224,.32); }
+.btn-orange { background: linear-gradient(100deg, #fb8a4e, var(--orange)); color: #fff; box-shadow: 0 6px 16px rgba(244,114,48,.32); }
+.btn-ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.btn-danger { background: #fff; color: var(--red); box-shadow: inset 0 0 0 1px rgba(236,70,71,.4); }
+.btn-danger:hover { background: var(--red); color: #fff; }
+.btn-sm { padding: 7px 14px; font-size: .85rem; }
+.btn-lg { padding: 14px 28px; font-size: 1.05rem; }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+
+/* ===== כרטיסים ===== */
+.card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+  border: 1px solid var(--line); }
+.card-pad { padding: 20px; }
+
+/* ===== לוח בקרה ===== */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 26px; }
+.stat-tile { background: var(--surface); border-radius: var(--radius); padding: 20px;
+  box-shadow: var(--shadow); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.stat-tile .ico { position: absolute; left: 14px; top: 12px; font-size: 30px; opacity: .18; }
+.stat-tile .stat-val { font-size: 2.3rem; font-weight: 800; line-height: 1; letter-spacing: -1px; }
+.stat-tile .stat-lbl { color: var(--text-2); font-size: .9rem; margin-top: 6px; }
+.stat-tile.accent-green { border-top: 4px solid var(--green); }
+.stat-tile.accent-blue { border-top: 4px solid var(--blue); }
+.stat-tile.accent-orange { border-top: 4px solid var(--orange); }
+.stat-tile.accent-yellow { border-top: 4px solid var(--yellow); }
+
+.dash-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dash-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.section-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+
+/* ===== רשימת שחקנים קומפקטית ===== */
+.mini-list { display: flex; flex-direction: column; gap: 8px; }
+.mini-player { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: var(--radius-sm);
+  transition: .15s; cursor: pointer; }
+.mini-player:hover { background: var(--surface-2); }
+.mini-rank { width: 26px; text-align: center; font-weight: 800; color: var(--text-2); }
+.mini-info { flex: 1; min-width: 0; }
+.mini-info .nm { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-info .pos { font-size: .8rem; color: var(--text-2); }
+.ovr-badge { min-width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+  font-weight: 800; color: #fff; font-size: 1.05rem; }
+
+/* ===== אווטאר ===== */
+.avatar { border-radius: 50%; object-fit: cover; background: linear-gradient(135deg,#dbeafe,#d1fae5);
+  display: grid; place-items: center; font-weight: 800; color: var(--green-d); flex-shrink: 0; overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-sm { width: 42px; height: 42px; font-size: 1rem; }
+.avatar-md { width: 64px; height: 64px; font-size: 1.4rem; }
+
+/* ===== סרגל כלים (חיפוש/סינון) ===== */
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.search-box { position: relative; flex: 1; min-width: 200px; }
+.search-box input { width: 100%; padding: 11px 42px 11px 14px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); transition: .15s; }
+.search-box input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 4px var(--ring); }
+.search-box::before { content: "🔍"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); opacity: .5; }
+select.filter { padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+
+/* ===== רשת כרטיסי שחקן ===== */
+.players-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+
+/* ===== כרטיס FIFA ===== */
+.fifa-card {
+  position: relative; border-radius: 20px; padding: 18px 16px 16px; color: #2a2208;
+  background: linear-gradient(160deg,#f6e27a,#e9c84a 45%,#d4a017);
+  box-shadow: var(--shadow); overflow: hidden; cursor: pointer; transition: .2s;
+  border: 1px solid rgba(0,0,0,.08);
+}
+.fifa-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.fifa-card.tier-elite { background: linear-gradient(160deg,#fff4c2,#ffd86b 40%,#e9a400); color:#3a2d00; }
+.fifa-card.tier-gold  { background: linear-gradient(160deg,#f6e27a,#e9c84a 45%,#d4a017); color:#3a2d00; }
+.fifa-card.tier-silver{ background: linear-gradient(160deg,#eef1f4,#cfd6de 50%,#aab4c0); color:#2a2f36; }
+.fifa-card.tier-bronze{ background: linear-gradient(160deg,#f3cfa6,#d99a5f 50%,#b4713a); color:#3a2415; }
+.fifa-card.tier-base  { background: linear-gradient(160deg,#dfe7ee,#b9c6d4 55%,#97a7b8); color:#28333d; }
+.fifa-card::after { content:""; position:absolute; inset:0; background:
+  linear-gradient(115deg, rgba(255,255,255,.35) 0 18%, transparent 30%); pointer-events:none; }
+
+.fifa-top { display: flex; gap: 10px; align-items: flex-start; position: relative; z-index: 1; }
+.fifa-ovr { text-align: center; line-height: 1; }
+.fifa-ovr b { font-size: 2.3rem; font-weight: 900; letter-spacing: -1px; }
+.fifa-ovr span { display: block; font-size: .72rem; font-weight: 800; opacity: .8; }
+.fifa-pos { font-size: .82rem; font-weight: 800; margin-top: 2px; }
+.fifa-photo { width: 92px; height: 92px; margin-right: auto; border-radius: 50%;
+  background: rgba(255,255,255,.35); display: grid; place-items: center; overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18); font-size: 2rem; font-weight: 900; }
+.fifa-photo img { width: 100%; height: 100%; object-fit: cover; }
+.fifa-name { position: relative; z-index: 1; text-align: center; font-weight: 900; font-size: 1.1rem;
+  margin: 10px 0 4px; letter-spacing: -.2px; border-top: 1px solid rgba(0,0,0,.12); padding-top: 8px; }
+.fifa-foot { position: relative; z-index: 1; text-align:center; font-size:.76rem; font-weight:700; opacity:.75; margin-bottom: 8px; }
+.fifa-metrics { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px 14px; font-size: .82rem; font-weight: 700; }
+.fifa-metrics div { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,.08); padding: 2px 0; }
+.fifa-metrics b { font-weight: 900; }
+
+/* ===== אשף הוספת שחקן ===== */
+.wizard-steps { display: flex; gap: 6px; margin-bottom: 26px; }
+.wstep { flex: 1; text-align: center; padding: 10px 6px; border-radius: 12px; background: var(--surface);
+  border: 1px solid var(--line); font-size: .85rem; font-weight: 700; color: var(--text-2); position: relative; }
+.wstep.done { color: var(--green-d); border-color: rgba(16,185,129,.4); background: #f0fdf9; }
+.wstep.active { color: #fff; background: linear-gradient(100deg,var(--green),var(--green-d)); border-color: transparent;
+  box-shadow: 0 6px 16px rgba(16,185,129,.3); }
+.wstep .num { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:50%;
+  background: rgba(0,0,0,.08); margin-left: 6px; font-weight: 900; }
+.wstep.active .num { background: rgba(255,255,255,.25); }
+
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 20px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-weight: 700; font-size: .9rem; }
+.field .hint { font-size: .8rem; color: var(--text-2); font-weight: 400; }
+.field input[type=text], .field input[type=number], .field select, .field textarea {
+  padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); transition: .15s; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--green); box-shadow: 0 0 0 4px var(--ring); }
+
+/* בחירת מקטעים (segmented) */
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { flex: 1; min-width: fit-content; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); font-weight: 700; color: var(--text-2); transition: .15s; }
+.seg button.on { background: linear-gradient(100deg,var(--green),var(--green-d)); color: #fff; border-color: transparent;
+  box-shadow: 0 4px 12px rgba(16,185,129,.3); }
+
+/* מחוון 1-10 */
+.slider-field { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.slider-field .sf-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.slider-field .sf-q { font-weight: 700; }
+.slider-field .sf-hint { font-size: .82rem; color: var(--text-2); margin-top: 2px; }
+.slider-field .sf-val { min-width: 40px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+  font-weight: 800; color: #fff; }
+.slider-field input[type=range] { width: 100%; margin-top: 12px; accent-color: var(--green); height: 6px; }
+.abilities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.wizard-nav { display: flex; justify-content: space-between; margin-top: 26px; gap: 12px; }
+
+/* ===== פרופיל שחקן ===== */
+.profile-grid { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
+.profile-side { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 84px; }
+.radar-wrap { display: grid; place-items: center; padding: 10px; }
+.positions-list { display: flex; flex-direction: column; gap: 10px; }
+.pos-row { display: flex; align-items: center; gap: 10px; }
+.pos-name { width: 90px; font-weight: 700; font-size: .9rem; }
+.pos-track { flex: 1; height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.pos-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg,var(--green),var(--green-d)); }
+.pos-row:first-child .pos-fill { background: linear-gradient(90deg,#fbbf24,var(--orange)); }
+.pos-pct { width: 42px; text-align: left; font-weight: 800; font-size: .9rem; }
+.explain-box { background: #f0fdf9; border: 1px solid rgba(16,185,129,.3); border-radius: 14px; padding: 14px 16px;
+  color: var(--green-dd); font-size: .92rem; line-height: 1.6; }
+.info-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+.info-rows .ir { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding: 6px 0; }
+.info-rows .ir span { color: var(--text-2); }
+.info-rows .ir b { font-weight: 700; }
+.profile-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ===== בניית קבוצות ===== */
+.build-layout { display: grid; grid-template-columns: 1fr 340px; gap: 22px; align-items: start; }
+.format-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.format-pills button { width: 56px; height: 46px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); font-weight: 800; color: var(--text-2); transition: .15s; }
+.format-pills button.on { background: linear-gradient(100deg,var(--blue),var(--blue-d)); color: #fff; border-color: transparent; }
+.select-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(210px,1fr)); gap: 10px; max-height: 460px;
+  overflow: auto; padding: 4px; }
+.pick { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); cursor: pointer; transition: .15s; }
+.pick:hover { border-color: var(--green); }
+.pick.on { border-color: var(--green); background: #f0fdf9; box-shadow: 0 0 0 3px var(--ring); }
+.pick .nm { flex: 1; font-weight: 700; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick .ov { font-weight: 800; color: var(--green-d); }
+.build-side { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 16px; }
+.count-pill { font-size: .85rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); }
+.count-pill.ok { background: #dcfce7; color: var(--green-dd); }
+
+/* תוצאת קבוצות */
+.teams-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+.team-panel { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); background: var(--surface); }
+.team-panel .tp-head { padding: 16px 18px; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+.team-0 .tp-head { background: linear-gradient(100deg,var(--blue),var(--blue-d)); }
+.team-1 .tp-head { background: linear-gradient(100deg,#fb8a4e,var(--orange)); }
+.team-2 .tp-head { background: linear-gradient(100deg,#13c89e,#00a888); }
+
+/* מגרש כדורגל */
+.pitches-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.pitch-card { }
+.pitch-title { font-weight: 800; text-align: center; margin-bottom: 6px; font-size: .95rem; }
+.pitch {
+  position: relative; width: 100%; aspect-ratio: 5 / 6; min-height: 240px;
+  background:
+    repeating-linear-gradient(0deg, #2fa84f 0 11.11%, #2a9d49 11.11% 22.22%);
+  border-radius: 12px; overflow: hidden; margin: 2px 0 6px;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.5);
+}
+.pitch-lines { position: absolute; inset: 8px; border: 2px solid rgba(255,255,255,.55); border-radius: 6px; pointer-events: none; }
+.pitch-lines::before { /* מעגל מרכז */
+  content: ""; position: absolute; top: 50%; left: 50%; width: 32%; aspect-ratio: 1;
+  transform: translate(-50%,-50%); border: 2px solid rgba(255,255,255,.55); border-radius: 50%; }
+.pitch-lines::after { /* קו אמצע */
+  content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: rgba(255,255,255,.55); transform: translateY(-1px); }
+.ptok {
+  position: absolute; transform: translate(-50%, -50%); width: 64px; text-align: center;
+  cursor: pointer; z-index: 2; transition: transform .15s;
+}
+.ptok:hover { transform: translate(-50%, -50%) scale(1.08); z-index: 3; }
+.ptok-shirt {
+  position: relative; width: 40px; height: 40px; margin: 0 auto; border-radius: 50%;
+  background: #fff; border: 2.5px solid #10b981; display: grid; place-items: center; overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.ptok-face { font-weight: 800; font-size: .8rem; color: var(--green-dd); width: 100%; height: 100%; display: grid; place-items: center; overflow: hidden; }
+.ptok-face img { width: 100%; height: 100%; object-fit: cover; }
+.ptok-ovr { position: absolute; bottom: -4px; left: -4px; min-width: 18px; height: 16px; padding: 0 3px;
+  border-radius: 6px; color: #fff; font-size: .6rem; font-weight: 800; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.ptok-pos { font-size: .58rem; font-weight: 800; color: #fff; background: rgba(0,0,0,.35); border-radius: 5px; display: inline-block; padding: 0 5px; margin-top: 3px; }
+.ptok-nm { font-size: .68rem; font-weight: 700; color: #fff; margin-top: 2px; text-shadow: 0 1px 3px rgba(0,0,0,.6);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-head .tp-avg { text-align: center; }
+.tp-head .tp-avg b { font-size: 1.8rem; font-weight: 900; line-height: 1; display:block; }
+.tp-head .tp-avg span { font-size: .72rem; opacity: .85; }
+.tp-stats { display: flex; gap: 14px; padding: 12px 18px; background: var(--surface-2); font-size: .85rem; flex-wrap: wrap; }
+.tp-stats div b { font-weight: 800; }
+.tp-players { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.tp-player { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; transition: .15s; }
+.tp-player:hover { background: var(--surface-2); }
+.tp-player .nm { flex: 1; font-weight: 700; cursor: pointer; }
+.tp-player .pos-tag { font-size: .72rem; font-weight: 700; color: var(--text-2); background: var(--surface-2); padding: 2px 8px; border-radius: 999px; }
+.tp-player .ov { font-weight: 800; }
+.swap-btn { background: transparent; border: 0; font-size: 1.1rem; opacity: .4; transition: .15s; }
+.swap-btn:hover { opacity: 1; }
+.lock-btn { background: transparent; border: 0; font-size: 1rem; opacity: .35; }
+.lock-btn.on { opacity: 1; }
+
+.balance-banner { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 20px;
+  border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); margin: 20px 0; flex-wrap: wrap; }
+.balance-ring { --p: 0; width: 92px; height: 92px; border-radius: 50%;
+  background: conic-gradient(var(--green) calc(var(--p)*1%), var(--line) 0); display: grid; place-items: center; }
+.balance-ring .inner { width: 72px; height: 72px; border-radius: 50%; background: var(--surface); display: grid; place-items: center;
+  font-weight: 900; font-size: 1.4rem; color: var(--green-d); }
+.balance-scores { display: flex; gap: 20px; align-items: center; }
+.bscore { text-align: center; }
+.bscore b { font-size: 1.6rem; font-weight: 900; display: block; }
+.bscore-0 { color: var(--blue); }
+.bscore-1 { color: var(--orange); }
+.bscore-2 { color: #00a888; }
+.vs { font-weight: 900; color: var(--text-2); }
+
+/* ===== היסטוריה ===== */
+.game-card { display: flex; flex-direction: column; gap: 10px; }
+.game-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.game-date { font-weight: 700; color: var(--text-2); font-size: .9rem; }
+.game-format { font-size: .8rem; font-weight: 700; background: var(--surface-2); padding: 3px 10px; border-radius: 999px; }
+.game-score { font-size: 1.3rem; font-weight: 900; }
+
+/* ===== מקרא גרף השוואה ===== */
+.cmp-legend { display: flex; gap: 18px; justify-content: center; margin-bottom: 14px; font-size: .88rem; font-weight: 700; }
+.cmp-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 5px; vertical-align: middle; }
+.cmp-chart { display: flex; flex-direction: column; gap: 14px; }
+.cmp-row {}
+.cmp-rowlabel { font-size: .85rem; font-weight: 700; margin-bottom: 5px; color: var(--text-2); }
+.cmp-bars { display: flex; flex-direction: column; gap: 4px; }
+.cmp-bar { position: relative; background: var(--surface-2); border-radius: 7px; height: 22px; overflow: hidden; }
+.cmp-fill { height: 100%; border-radius: 7px; transition: width .6s ease; }
+.cmp-num { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font-size: .78rem;
+  font-weight: 800; color: var(--text); }
+
+/* ===== גרף מכ"ם ===== */
+.radar { width: 100%; max-width: 340px; }
+.radar-label { font-size: 11px; font-weight: 700; fill: var(--text-2); }
+.radar-val { font-size: 11px; font-weight: 900; fill: var(--text); }
+
+/* ===== פסי מדדים ===== */
+.metric-bars { display: flex; flex-direction: column; gap: 9px; }
+.mbar-row { display: flex; align-items: center; gap: 10px; }
+.mbar-label { width: 86px; font-size: .85rem; font-weight: 700; }
+.mbar-track { flex: 1; height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.mbar-fill { height: 100%; border-radius: 999px; transition: width .6s ease; }
+.mbar-val { width: 28px; text-align: left; font-weight: 800; font-size: .85rem; }
+
+/* ===== Toasts ===== */
+.toasts { position: fixed; bottom: 20px; left: 20px; z-index: 200; display: flex; flex-direction: column; gap: 10px; }
+.toast { background: var(--text); color: #fff; padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow-lg);
+  font-weight: 600; animation: toastIn .3s ease both; max-width: 340px; }
+.toast.ok { background: linear-gradient(100deg,var(--green),var(--green-d)); }
+.toast.err { background: linear-gradient(100deg,#ef5350,var(--red)); }
+@keyframes toastIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ===== Modal ===== */
+.modal-overlay { position: fixed; inset: 0; background: rgba(15,35,46,.5); backdrop-filter: blur(3px);
+  display: grid; place-items: center; z-index: 150; padding: 20px; animation: fadeUp .2s; }
+.modal { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+  max-width: 460px; width: 100%; padding: 24px; animation: fadeUp .25s; }
+.modal h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.modal p { color: var(--text-2); margin-bottom: 18px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-start; }
+
+/* ===== מצבים ריקים / טעינה ===== */
+.empty { text-align: center; padding: 60px 20px; color: var(--text-2); }
+.empty .em-ico { font-size: 54px; opacity: .4; margin-bottom: 12px; }
+.empty h3 { color: var(--text); margin-bottom: 6px; }
+.loader { text-align: center; padding: 60px; color: var(--text-2); }
+.spinner { width: 40px; height: 40px; border: 4px solid var(--line); border-top-color: var(--green);
+  border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 14px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* חיתוך תמונה */
+.cropper { position: relative; width: 260px; height: 260px; margin: 0 auto 16px; border-radius: 50%; overflow: hidden;
+  background: var(--surface-2); box-shadow: inset 0 0 0 3px var(--green); touch-action: none; }
+.cropper img { position: absolute; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+.crop-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.crop-controls input[type=range] { flex: 1; accent-color: var(--green); }
+
+/* ===== רספונסיביות ===== */
+@media (max-width: 860px) {
+  .mainnav { position: absolute; top: 64px; right: 0; left: 0; background: var(--green-dd);
+    flex-direction: column; padding: 10px; gap: 4px; display: none; box-shadow: var(--shadow-lg); }
+  .mainnav.open { display: flex; }
+  .mainnav a { color: #fff; }
+  .nav-toggle { display: grid; place-items: center; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .dash-cols { grid-template-columns: 1fr; }
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-side { position: static; }
+  .build-layout { grid-template-columns: 1fr; }
+  .build-side { position: static; }
+  .teams-result { grid-template-columns: 1fr; }
+  .form-grid, .abilities-grid { grid-template-columns: 1fr; }
+  .info-rows { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .wizard-steps { flex-wrap: wrap; }
+  .wstep { min-width: 44%; }
+  .page-head h1 { font-size: 1.4rem; }
+}

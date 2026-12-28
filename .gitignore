@@ -1,0 +1,17 @@
+# נתוני ריצה - לא נשמרים ב-GitHub (נוצרים מחדש בשרת)
+football.db
+football.db-wal
+football.db-shm
+uploads/*
+!uploads/.gitkeep
+
+# פייתון
+__pycache__/
+*.pyc
+
+# צילומי מסך זמניים / לוגים
+_shots/
+_v/
+_f/
+_verify/
+*.log
